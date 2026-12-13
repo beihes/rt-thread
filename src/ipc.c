@@ -62,6 +62,15 @@ extern void (*rt_object_take_hook)(struct rt_object *object);
 extern void (*rt_object_put_hook)(struct rt_object *object);
 #endif /* RT_USING_HOOK */
 
+/* 用来修复CMake构建内核时的报错 */
+rt_err_t rt_sched_thread_ready(struct rt_thread* thread);
+rt_uint8_t rt_sched_thread_get_curr_prio(struct rt_thread* thread);
+rt_uint8_t rt_sched_thread_get_init_prio(struct rt_thread* thread);
+rt_err_t rt_sched_thread_change_priority(struct rt_thread* thread, rt_uint8_t priority);
+rt_uint8_t rt_sched_thread_is_suspended(struct rt_thread* thread);
+rt_uint8_t rt_sched_thread_get_stat(struct rt_thread* thread);
+rt_err_t rt_sched_thread_ready(struct rt_thread* thread);
+
 /**
  * @addtogroup group_thread_comm
  * @{

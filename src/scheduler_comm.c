@@ -17,6 +17,11 @@
 
 #include <rtthread.h>
 
+/* 用来修复CMake构建内核时的报错 */
+void rt_sched_insert_thread(struct rt_thread* thread);
+void rt_sched_thread_init_priv(struct rt_thread* thread, rt_uint32_t tick, rt_uint8_t priority);
+void rt_sched_remove_thread(struct rt_thread* thread);
+
 /**
  * @brief Initialize thread scheduling context
  *

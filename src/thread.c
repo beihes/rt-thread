@@ -49,6 +49,21 @@
 static void (*rt_thread_suspend_hook)(rt_thread_t thread);
 static void (*rt_thread_resume_hook) (rt_thread_t thread);
 
+/* 用来修复CMake构建内核时的报错 */
+rt_uint8_t rt_sched_thread_is_suspended(struct rt_thread* thread);
+void rt_sched_insert_thread(struct rt_thread* thread);
+void rt_sched_thread_init_ctx(struct rt_thread* thread, rt_uint32_t tick, rt_uint8_t priority);
+void rt_sched_thread_startup(struct rt_thread* thread);
+rt_uint8_t rt_sched_thread_get_stat(struct rt_thread* thread);
+void rt_sched_remove_thread(struct rt_thread* thread);
+rt_err_t rt_sched_thread_close(struct rt_thread* thread);
+rt_err_t rt_sched_thread_yield(struct rt_thread* thread);
+rt_err_t rt_sched_thread_change_priority(struct rt_thread* thread, rt_uint8_t priority);
+rt_err_t rt_sched_thread_bind_cpu(struct rt_thread* thread, int cpu);
+rt_err_t rt_sched_thread_ready(struct rt_thread* thread);
+rt_err_t rt_sched_thread_reset_priority(struct rt_thread* thread, rt_uint8_t priority);
+rt_err_t rt_sched_thread_timer_stop(struct rt_thread* thread);
+
 /**
  * @brief   This function sets a hook function when the system suspend a thread.
  *

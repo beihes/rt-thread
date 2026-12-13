@@ -62,6 +62,9 @@ extern void (*rt_object_put_hook)(struct rt_object *object);
 static void (*rt_timer_enter_hook)(struct rt_timer *timer);
 static void (*rt_timer_exit_hook)(struct rt_timer *timer);
 
+/* 用来修复CMake构建内核时的报错 */
+rt_err_t rt_sched_thread_timer_start(struct rt_thread* thread);
+
 /**
  * @addtogroup group_hook
  */

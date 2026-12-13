@@ -36,6 +36,9 @@ static volatile rt_atomic_t rt_tick = 0;
 #if defined(RT_USING_HOOK) && defined(RT_HOOK_USING_FUNC_PTR)
 static void (*rt_tick_hook)(void);
 
+/* 用来修复CMake构建内核时的报错 */
+rt_err_t rt_sched_tick_increase(rt_tick_t tick);
+
 /**
  * @addtogroup group_hook
  */
